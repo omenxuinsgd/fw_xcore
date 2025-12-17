@@ -1,0 +1,49 @@
+定义： str 表示字符串
+数据库为sqlite3
+
+//数据库查询 select
+function sql_select(str)
+  return str
+end
+
+//数据库查询 noselect
+function sql_noselect(str)
+
+   return 0或者1
+end
+
+//判断表是否存在
+function sql_istable(str)
+
+   return 0或者1
+end
+
+//获取http的cookie, cookie 不存在返回字符串 novalue
+function gethttpcookie(str)
+  return str
+end
+
+//添加http的头
+@parma strheader  头部说明
+@parma strvalue   头部值
+function addhttpheader(strheader,strvalue)
+   
+end
+
+//place 表发生改变调用
+function place_chage()
+
+
+end
+
+//删除布点, 并在Place表中删除
+function place_delPull(chn)
+
+
+end
+
+//关闭拉布点的流
+function place_clossPull(chn)
+
+
+end

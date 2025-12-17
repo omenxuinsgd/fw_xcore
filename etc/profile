@@ -1,0 +1,32 @@
+PATH="/bin:/sbin:/usr/bin:/usr/sbin:/opt/bin:/opt/scripts:/soc/bin:/soc/scripts"
+LD_LIBRARY_PATH="/usr/local/lib:/usr/lib:/opt/lib:/soc/lib:/opt/ipnc/ai/lib:/opt/ipnc/ai/ax_sdk/lib"
+export SSL_LDPATH=/usr/local/lib/
+export ZLIB_LDPATH=/usr/local/lib/
+TZ=UTC-08:00
+export TZ
+if [ -e /etc/TZSET ]
+then
+source /etc/TZSET
+fi
+export PATH
+export LD_LIBRARY_PATH
+
+if [ "$PS1" ]; then
+        if [ "`id -u`" -eq 0 ]; then
+                export PS1='$PWD # '
+        else
+                export PS1='$PWD $ '
+        fi
+fi
+
+export PAGER='/bin/more'
+export EDITOR='/bin/vi'
+
+# Source configuration files from /etc/profile.d
+for i in /etc/profile.d/*.sh ; do
+        if [ -r "$i" ]; then
+                . $i
+        fi
+done
+unset i
+/usr/local/sbin/sshd
